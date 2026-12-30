@@ -475,7 +475,7 @@ kagura:{n:'神樂白馬旅館',ja:'かぐら ホワイトホースイン',in:7,o
 via:{n:'VIA INN PRIME 日本橋人形町',ja:'ヴィアインプライム日本橋人形町',in:10,out:12,ci:'15:00 起',co:'10:00 前',a:'〒103-0016 東京都中央区日本橋小網町16-12',tel:'+81 3-5640-5489',st:'人形町站 A6 出口',ln:'日比谷線、淺草線',wk:'步行約 3 分鐘',x:'',pk:'待確認',u:'https://maps.app.goo.gl/Uo8VznBHLEhyDetU8'}};
 // t 時間 tn 時間說明 h 名稱 n 說明 s 車站出口 sl 路線與步行 u 地圖連結；只有 go 的是車程
 const at=k=>({s:`{${k}.st}`,sl:`{${k}.lw}`,u:`{${k}.u}`}),K='{kagura.u}',UP=id=>({id,go:'車程約 20 分，10 公里'}),
-NEB={id:'alt',t:'備案',h:'鐵板居酒屋 ネボケ',n:'湯澤町湯澤 358-4\n營業 17:00–23:00\n電話 +81 25-775-7946',u:G+encodeURIComponent('越後湯沢鉄板ビストロネボケ')+'&query_place_id=ChIJ-3rqVuQDHmARy0Q7dPJsCLk'};
+NEB={id:'alt',t:'備案',h:'鐵板居酒屋 ネボケ (暫定)',n:'湯澤町湯澤 358-4\n營業 17:00–23:00\n電話 +81 25-775-7946',u:G+encodeURIComponent('越後湯沢鉄板ビストロネボケ')+'&query_place_id=ChIJ-3rqVuQDHmARy0Q7dPJsCLk'};
 const PLAN={
 6:[{t:'{out.dt}',tn:'{out.fn}',h:'{out.fa} {out.ft} 起飛',n:'{out.as} {out.no}，飛往{out.ta}',u:'{out.fu}'},
 {t:'{out.at}',tn:'{out.tn}',h:'抵達{out.ta} {out.tt}',u:'{out.tu}'},
@@ -502,7 +502,7 @@ const PLAN={
 {go:'車程約 2 分，700 公尺（步行約 9 分）'},
 {t:'約 16:10',tn:'預估回到旅館',h:'{kagura.n}',n:'入住 {kagura.ci}\n住宿 {kagura.range}',u:K},
 UP('ga'),
-{id:'din',t:'約 16:45',tn:'預估抵達，晚餐',h:'燒肉 Sakaeya',n:'湯澤町湯澤 3-2-1\n營業 17:00–22:00\n電話 +81 25-784-2551',s:'越後湯澤站 東口',sl:'步行約 1 分鐘',u:'https://maps.app.goo.gl/jXnLAGoonco7qkR99'},
+{id:'din',t:'約 16:45',tn:'預估抵達，晚餐',h:'燒肉 Sakaeya (暫定)',n:'湯澤町湯澤 3-2-1\n營業 17:00–22:00\n電話 +81 25-784-2551',s:'越後湯澤站 東口',sl:'步行約 1 分鐘',u:'https://maps.app.goo.gl/jXnLAGoonco7qkR99'},
 NEB,UP('gb'),
 {id:'back',t:'約 18:50',tn:'預估回到旅館',h:'{kagura.n}',u:K}],
 8:[{t:'08:00',tn:'建議出發',h:'{kagura.n}',n:'約 08:20 到苗場',u:K},
@@ -510,15 +510,12 @@ NEB,UP('gb'),
 {t:'09:00',tn:'日本時間',h:'苗場雪場 上課',n:'集合地點待補\n湯澤町三國 202\n營業 08:00–17:00，夜滑到 20:30\n電話 +81 25-789-4117',u:G+encodeURIComponent('苗場スキー場')},
 {go:'車程約 15 分，12.5 公里'},
 {t:'約 17:15',tn:'預估回到旅館',h:'{kagura.n}',n:'住宿 {kagura.range}',u:K},
-UP('ga'),
-{id:'din',t:'約 18:30',tn:'預估抵達，晚餐',h:'食家 あさくさ',n:'湯澤町湯澤 327-1\n營業 11:30–14:30、17:30–22:30\n電話 +81 25-784-3749',s:'越後湯澤站',sl:'步行約 5 分鐘',u:'https://maps.app.goo.gl/BXWRqnsVyfjmbKPD9'},
-{id:'alt',t:'備案，苗場下課後直接去',h:'焼肉とうきち',n:'湯澤町三國 131\n營業 17:30–20:30\n電話 +81 25-789-2460',u:G+encodeURIComponent('焼肉とうきち 苗場')+'&query_place_id=ChIJVVWRmc4IHmARtCYUOGCpdX8'},
-UP('gb'),
-{id:'back',t:'約 20:20',tn:'預估回到旅館',h:'{kagura.n}',u:K}],
+{id:'din',t:'晚餐',h:'餐廳待補'},
+{id:'alt',t:'備案，苗場下課後直接去',h:'焼肉とうきち (暫定)',n:'湯澤町三國 131\n營業 17:30–20:30\n電話 +81 25-789-2460',u:G+encodeURIComponent('焼肉とうきち 苗場')+'&query_place_id=ChIJVVWRmc4IHmARtCYUOGCpdX8'}],
 9:[{t:'白天',h:'滑雪',n:'雪場待補'},
 {id:'go',t:'約 17:40',tn:'建議出發',h:'{kagura.n}',u:K},
 UP('ga'),
-{id:'din',t:'約 18:00',tn:'預估抵達，晚餐',h:'茶屋森瀧',n:'湯澤町湯澤 357-5\n營業 11:30–13:30、17:00–20:30\n電話 +81 25-784-3600',u:G+encodeURIComponent('茶屋森瀧 湯沢町')+'&query_place_id=ChIJBdCbiyMCHmARJUcEcTLCzdY'},
+{id:'din',t:'約 18:00',tn:'預估抵達，晚餐',h:'茶屋森瀧 (暫定)',n:'湯澤町湯澤 357-5\n營業 11:30–13:30、17:00–20:30\n電話 +81 25-784-3600',u:G+encodeURIComponent('茶屋森瀧 湯沢町')+'&query_place_id=ChIJBdCbiyMCHmARJUcEcTLCzdY'},
 NEB,UP('gb'),
 {t:'約 19:50',tn:'預估回到旅館',h:'{kagura.n}',n:'住宿 {kagura.range}',u:K}],
 10:[{t:'{kagura.co}',tn:'日本時間',h:'{kagura.n} 退房',u:K},
@@ -569,7 +566,6 @@ UP('ga'),
 const NOTE={6:'行李 14:00 前寄出，才會當天送到飯店\nOld Delhi 午餐只收現金',
 11:'小網神社連假人多，開門就去\n鮨孝先訂位',
 7:'Sakaeya 不接受訂位，16:45 前到店排隊\nSakaeya 不能刷卡，要帶現金',
-8:'食家 あさくさ先訂位',
 9:'茶屋森瀧先訂位，連假週六人多',
 10:'煌梨先訂位\n午餐別排太久：Bakery Raku Raku 16:00 關，冰川神社 16:30 關\n傳米排隊太長，就改買外帶的杯裝鰻魚飯\nUnagi Kohinata 座位少，在老街南邊，和麵包店反方向\n冰川神社沒有停車場，車停老街和神社之間的收費停車場，連假先預訂\n冰川神社可以釣鯛魚籤'};
 const AIR={'桃園機場 第1航廈':'桃園國際機場第一航廈','桃園機場 第2航廈':'桃園國際機場第二航廈','成田機場 第1航廈':'成田国際空港 第1ターミナル','成田機場 第2航廈':'成田国際空港 第2ターミナル','成田機場 第3航廈':'成田国際空港 第3ターミナル'};
