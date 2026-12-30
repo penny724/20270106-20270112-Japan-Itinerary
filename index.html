@@ -396,8 +396,8 @@ body:has(#p-overview:not([hidden]))>header .menu a:not([aria-current]){backgroun
 <div class="prog"><p><b id="prog-pct">–</b><span id="todo-note" role="status">讀取勾選紀錄中</span></p><div class="track" id="prog" role="progressbar" aria-label="整體準備進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div>
 <form class="add" id="todo-form"><label for="todo-new">新增項目</label><div class="opts pick" role="radiogroup" aria-label="放在哪一類"><label><input type="radio" name="todo-group" id="todo-to-prep" value="prep" checked><span>行前準備</span></label><label><input type="radio" name="todo-group" id="todo-to-bag" value="bag"><span>行李準備</span></label></div><div class="line"><input type="text" id="todo-new" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="例如：暖暖包" disabled><button type="submit" id="todo-add" disabled>新增</button></div></form>
 <p class="undo" id="todo-undo" hidden><span></span><button type="button">復原</button></p>
-<div class="todo" id="todo-prep"><h3>行前準備<small id="n-prep"></small></h3><label><input type="checkbox" id="todo-passport" data-id="passport" disabled><span>護照</span></label><label><input type="checkbox" id="todo-cash" data-id="cash" disabled><span>日圓現金</span></label><label><input type="checkbox" id="todo-licence" data-id="licence" disabled><span>台灣駕照正本和日文譯本</span></label><label><input type="checkbox" id="todo-ticket" data-id="ticket" disabled><span>機票訂位資料</span></label><label><input type="checkbox" id="todo-insurance" data-id="insurance" disabled><span>旅遊保險</span></label><label><input type="checkbox" id="todo-sim" data-id="sim" disabled><span>日本上網</span></label><label><input type="checkbox" id="todo-tires" data-id="tires" disabled><span>日產租車有配雪胎</span></label><label><input type="checkbox" id="todo-return-car" data-id="return-car" disabled><span>還車日期和地點</span></label><label><input type="checkbox" id="todo-park-haneda" data-id="park-haneda" disabled><span>羽田飯店過夜停車</span></label><label><input type="checkbox" id="todo-early-inn" data-id="early-inn" disabled><span>神樂白馬旅館提早到</span></label><label><input type="checkbox" id="todo-lesson" data-id="lesson" disabled><span>1/8 滑雪課集合地點和報到時間</span></label><label><input type="checkbox" id="todo-ropeway" data-id="ropeway" disabled><span>神樂纜車營運時間</span></label></div>
-<div class="todo" id="todo-bag"><h3>行李準備<small id="n-bag"></small></h3><label><input type="checkbox" id="todo-gear" data-id="gear" disabled><span>雪具和雪衣</span></label><label><input type="checkbox" id="todo-gloves" data-id="gloves" disabled><span>防水手套和雪鏡</span></label><label><input type="checkbox" id="todo-layers" data-id="layers" disabled><span>保暖內層和厚襪子</span></label><label><input type="checkbox" id="todo-sun" data-id="sun" disabled><span>防曬和護唇膏</span></label></div>
+<div class="todo" id="todo-prep"><h3>行前準備<small id="n-prep"></small></h3></div>
+<div class="todo" id="todo-bag"><h3>行李準備<small id="n-bag"></small></h3></div>
 </section>
 <section id="p-stay" hidden><h2>住宿速查</h2><div class="cards" id="stays"></div><p class="foot" id="stay-foot"></p></section>
 <nav class="days" aria-label="選擇日期" hidden><a href="#day-6" aria-label="1月6日 星期三"><b>1/6</b> <span>(三)</span></a><a href="#day-7" aria-label="1月7日 星期四"><b>1/7</b> <span>(四)</span></a><a href="#day-8" aria-label="1月8日 星期五"><b>1/8</b> <span>(五)</span></a><a href="#day-9" aria-label="1月9日 星期六"><b>1/9</b> <span>(六)</span></a><a href="#day-10" aria-label="1月10日 星期日"><b>1/10</b> <span>(日)</span></a><a href="#day-11" aria-label="1月11日 星期一"><b>1/11</b> <span>(一)</span></a><a href="#day-12" aria-label="1月12日 星期二"><b>1/12</b> <span>(二)</span></a></nav>
@@ -487,13 +487,13 @@ const PLAN={
 {t:'約 13:50',tn:'午餐',h:'Old Delhi 銀座店',n:'銀座 5-7-10 EXITMELSA 7 樓\n營業 11:00–21:00\n電話 +81 3-6280-6665',s:'銀座站 A2 出口',sl:'銀座線、日比谷線、丸之內線，步行約 2 分鐘',u:'https://maps.app.goo.gl/qraxHB2ojNvaDQCE8'},
 {id:'gu',go:'步行約 2 分鐘'},
 {id:'uq',t:'約 15:00',tn:'逛街',h:'UNIQLO 銀座店',n:'銀座 6-9-5，1–12 樓\n營業 11:00–21:00',s:'銀座站 A2 出口',sl:'銀座線、丸之內線、日比谷線，步行約 4 分鐘',u:G+encodeURIComponent('ユニクロ 銀座店')+'&query_place_id=ChIJb9MHbuaLGGAR0xi-noU25UU'},
-{id:'gv',go:'步行約 5 分鐘'},
-{t:'約 17:30',tn:'晚餐',h:'銀座 とんかつ斉藤',n:'銀座 7-14-14 Ginza7 大樓 B1\n平日 11:30–21:00，最後點餐 20:00\n電話 +81 90-3426-3110',s:'東銀座站 4 號出口',sl:'日比谷線、淺草線，步行約 2 分鐘',u:'https://maps.app.goo.gl/yUvGZDskG2ZPqcZV7'},
-{id:'alt',t:'晚餐備案',tn:'17:30 開始',h:'Gurgaon',n:'銀座 1-6-13 銀座106大樓 B1F\n平日晚餐最後點餐 21:00\n電話 +81 3-3563-0623',s:'銀座一丁目站 5 號出口',sl:'有樂町線，步行約 1–2 分鐘',u:'https://maps.app.goo.gl/3XeXp9vgVMUiftPg8'},
-{go:'電車約 45 分鐘，含步行，約 18:45 出發\n東銀座站搭淺草線往羽田機場方向，直通京急線\n特急、急行、普通停穴守稻荷，快特不停'},
-{t:'約 19:30',tn:'預估抵達',h:'日產租車 羽田空港店 取車',n:'大田區羽田 5-3-1，不在航廈內\nGoogle 地圖標示 24 小時營業\n電話 +81 3-5705-3823',s:'穴守稻荷站 東口',sl:'京急機場線，步行約 5 分鐘',u:'https://maps.app.goo.gl/8PQui2J9LKFYgiAg6'},
+{id:'gv',go:'電車約 25 分鐘，含步行，約 16:30 出發\n銀座站搭日比谷線到六本木站，不用轉車'},
+{id:'keyaki',t:'約 17:00',tn:'點燈，拍東京鐵塔',h:'六本木 欅坂點燈',n:'六本木けやき坂通り，點燈 17:00–22:00\n拍照點：LV 六本木新城店前的路口、旁邊的行人天橋',s:'六本木站 1C 出口',sl:'日比谷線，步行約 8 分鐘',u:G+encodeURIComponent('ルイ・ヴィトン 六本木ヒルズ店')+'&query_place_id=ChIJbaN79XaLGGARzf4hU9km9zI'},
+{go:'電車約 55 分鐘，含步行，約 17:45 出發\n六本木站搭大江戶線到大門站，轉淺草線往羽田機場方向，直通京急線\n特急、急行、普通停穴守稻荷，快特不停'},
+{t:'約 18:40',tn:'預估抵達',h:'日產租車 羽田空港店 取車',n:'大田區羽田 5-3-1，不在航廈內\nGoogle 地圖標示 24 小時營業\n電話 +81 3-5705-3823',s:'穴守稻荷站 東口',sl:'京急機場線，步行約 5 分鐘',u:'https://maps.app.goo.gl/8PQui2J9LKFYgiAg6'},
 {go:'車程約 5 分，1.4 公里'},
-{t:'約 20:15',tn:'預估抵達住宿',h:'{haneda.n}',n:'{haneda.ja}\n{haneda.ad}',...at('haneda')}],
+{t:'約 19:20',tn:'預估抵達住宿',h:'{haneda.n}',n:'{haneda.ja}\n{haneda.ad}',...at('haneda')},
+{id:'dinner',t:'晚餐',tn:'約 19:30',h:'餐廳待補'}],
 7:[{t:'04:30',tn:'日本時間',h:'出發前往{kagura.n}',n:'從 {haneda.n} 出發',...at('haneda')},
 {go:'車程約 2 小時 40 分至 3 小時 20 分，225 公里\n以清晨 04:30 出發估算，走關越自動車道，不含休息'},
 {t:'約 07:50',tn:'預估抵達',h:'{kagura.n}',n:'{kagura.ja}\n{kagura.ad}\n電話 {kagura.tel}\n入住 {kagura.ci}',u:K},
@@ -566,7 +566,7 @@ UP('ga'),
 {t:'{back.dt}',tn:'{back.fn}',h:'{back.fa} {back.ft} 起飛',n:'{back.as} {back.no}，飛往{back.ta}',u:'{back.fu}'},
 {t:'{back.at}',tn:'{back.tn}',h:'抵達{back.ta} {back.tt}',u:'{back.tu}'}]};
 // 每天的注意事項，一行一條
-const NOTE={6:'行李 14:00 前寄出，才會當天送到飯店\nOld Delhi 午餐只收現金\n斉藤晚餐先訂 17:30，年後 1/4 17:00 起恢復營業',
+const NOTE={6:'行李 14:00 前寄出，才會當天送到飯店\nOld Delhi 午餐只收現金',
 11:'小網神社連假人多，開門就去\n鮨孝先訂位',
 7:'Sakaeya 不接受訂位，16:45 前到店排隊\nSakaeya 不能刷卡，要帶現金',
 8:'食家 あさくさ先訂位',
@@ -782,7 +782,7 @@ setTimeout(show);
 // text 是自己新增或改過的文字，group 是 prep（行前準備）或 bag（行李準備）；刪除只標記 gone，所以可以復原
 {
 const id=x=>document.getElementById(x),note=id('todo-note'),form=id('todo-form'),inp=id('todo-new'),add=id('todo-add'),undo=id('todo-undo');
-const KEY='trip-todo',rows=new Map();
+const KEY='trip-todo-share',rows=new Map();
 let db=null,ready=false,local=false,rec={},last=null,hide;
 const nameOf=k=>rec[k]?.text||rows.get(k).name;
 const NAME={prep:'行前準備',bag:'行李準備'};
@@ -877,7 +877,7 @@ const draw=()=>{
     const box=id('todo-'+g),want=[...rows].filter(([k])=>groupOf(k)===g).sort(([a,p],[b,q])=>key(a)-key(b)||p.n-q.n).map(e=>e[1].row);
     if(want.some((r,i)=>box.children[i+1]!==r))box.append(...want)}
   inp.disabled=add.disabled=!ready;
-  note.textContent=!ready?'讀取勾選紀錄中':(all&&ok===all?`${all} 項全部完成`:`已完成 ${ok} 項，共 ${all} 項`)+(local?'，勾選只存在你自己的瀏覽器':'');
+  note.textContent=!ready?'讀取勾選紀錄中':(!all?'目前沒有項目':all&&ok===all?`${all} 項全部完成`:`已完成 ${ok} 項，共 ${all} 項`)+(local?'，勾選只存在你自己的瀏覽器':'');
 };
 const put=async(k,now)=>{
   const old=rec[k];rec[k]=now;draw();
@@ -888,7 +888,6 @@ const put=async(k,now)=>{
 const save=(k,v)=>put(k,{id:k,done:false,...rec[k],...v});
 for(const b of document.querySelectorAll('.todo input'))wrap(b.closest('label'),b.dataset.id,b.closest('.todo').id.slice(5));
 const useLocal=()=>{if(ready)return;local=ready=true;
-  rec={cash:{id:'cash',group:'prep',pos:2},licence:{id:'licence',group:'prep',pos:2.5},sim:{id:'sim',group:'prep',pos:3,text:'ESIM'},ticket:{id:'ticket',gone:true},'early-inn':{id:'early-inn',gone:true},'lesson':{id:'lesson',gone:true},'park-haneda':{id:'park-haneda',gone:true},'return-car':{id:'return-car',gone:true},'ropeway':{id:'ropeway',gone:true},'tires':{id:'tires',gone:true},'my-cam':{id:'my-cam',group:'bag',pos:16,text:'傻瓜相機'}};
   try{for(const[k,v]of Object.entries(JSON.parse(localStorage.getItem(KEY))||{}))rec[k]=typeof v==='object'?v:{id:k,done:!!v}}catch{}draw()};
 const timer=setTimeout(useLocal,10000);
 (async()=>{
